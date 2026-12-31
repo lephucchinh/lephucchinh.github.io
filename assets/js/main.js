@@ -36,7 +36,6 @@
   const track = pager.querySelector(".pager__track");
   const controls = pager.querySelector(".pager__controls");
   const dots = controls.querySelector(".dots");
-  const playBtn = controls.querySelector("[data-play]");
   const originals = [...track.children];
   const count = originals.length;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,7 +53,6 @@
   const slides = [...track.children];
 
   let current = count;
-  let userPaused = reduceMotion.matches;
   let hovering = false;
   let touching = false;
   let inView = false;
@@ -84,7 +82,7 @@
   const schedule = () => {
     clearTimeout(timer);
     const focused = pager.querySelector(":focus-visible");
-    if (userPaused || hovering || touching || focused || !inView || document.hidden) return;
+    if (reduceMotion.matches || hovering || touching || focused || !inView || document.hidden) return;
     timer = setTimeout(() => {
       settle();
       goTo(current + 1);
@@ -110,17 +108,6 @@
   });
   controls.querySelector("[data-prev]").addEventListener("click", () => move(-1));
   controls.querySelector("[data-next]").addEventListener("click", () => move(1));
-
-  const showPlayState = () => {
-    playBtn.classList.toggle("is-paused", userPaused);
-    playBtn.setAttribute("aria-label", userPaused ? "Start auto-scroll" : "Pause auto-scroll");
-  };
-  playBtn.addEventListener("click", () => {
-    userPaused = !userPaused;
-    showPlayState();
-    schedule();
-  });
-  showPlayState();
 
   // Tapping a side app brings it to the middle; tapping the middle one opens Google Play
   track.addEventListener("click", (e) => {

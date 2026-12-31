@@ -234,7 +234,7 @@ ul { margin: 0; padding: 0; list-style: none; }
    and sets --d on each slide: 0 = centred, 1 = neighbour, 2 = out of view. */
 .section { padding: 72px 0; }
 .apps { overflow: hidden; }
-.pager { --w: min(300px, 62vw, max(200px, 46vh)); margin-top: 8px; }
+.pager { --w: 300px; --gap: 12px; margin-top: 8px; }
 .pager__track {
   position: relative;
   display: flex;
@@ -242,35 +242,41 @@ ul { margin: 0; padding: 0; list-style: none; }
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding: 36px calc(50% - var(--w) / 2) 40px;
+  padding: 48px calc(50% - var(--w) / 2) 84px;
+  margin-bottom: -48px; /* room for the glow without pushing the controls down */
 }
 .pager__track::-webkit-scrollbar { display: none; }
 .slide {
   --d: 0;
   --near: min(var(--d), 1);
   flex: 0 0 var(--w);
-  margin-right: 12px;
+  margin-right: var(--gap);
   scroll-snap-align: center;
   scroll-snap-stop: always;
   opacity: calc(1 - 0.5 * var(--near) - 1.2 * max(0, var(--d) - 1.15));
 }
 .slide:last-child { margin-right: 0; }
-.card { display: block; transform: scale(calc(1 - 0.2 * var(--near))); -webkit-user-select: none; user-select: none; }
-.card__screen {
-  width: 100%;
-  border-radius: 28px;
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px 24px;
+  border-radius: 32px;
   background: var(--surface);
+  text-align: center;
+  transform: scale(calc(1 - 0.2 * var(--near)));
   box-shadow:
-    0 0 0 calc(3px * (1 - var(--near))) var(--gold),
-    0 18px 60px color-mix(in srgb, var(--accent) calc(45% * (1 - var(--near))), transparent);
+    0 0 0 calc(1px + 2px * (1 - var(--near))) color-mix(in srgb, var(--gold) calc(100% * (1 - var(--near))), rgba(255, 255, 255, 0.14)),
+    0 18px 60px color-mix(in srgb, var(--accent) calc(40% * (1 - var(--near))), transparent);
+  -webkit-user-select: none;
+  user-select: none;
 }
-.card__info { display: flex; align-items: center; gap: 14px; margin: 22px 4px 16px; min-height: 60px; }
-.card__info img { width: 60px; height: 60px; flex: none; border-radius: 15px; }
-.card__name { font-size: 18px; font-weight: 700; line-height: 1.3; }
-.card__btn { display: flex; padding: 13px 24px; opacity: calc(1 - 1.6 * var(--near)); box-shadow: none; }
+.card__icon { width: 62%; border-radius: 22%; }
+.card__name { display: grid; place-items: center; min-height: 2.6em; margin: 22px 0 18px; font-size: 19px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.card__btn { width: 100%; padding: 13px 24px; box-shadow: none; }
 .card:hover .card__btn { transform: none; box-shadow: none; }
 
-.pager__controls { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.pager__controls { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; }
 .pager__controls[hidden] { display: none; }
 .round {
   display: grid;
@@ -286,9 +292,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .round:hover { background: rgba(255, 255, 255, 0.14); }
 .round svg { width: 20px; height: 20px; }
-.round .i-play { display: none; }
-.round.is-paused .i-play { display: block; }
-.round.is-paused .i-pause { display: none; }
 .dots { display: flex; }
 .dots button { display: grid; place-items: center; width: 24px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.4); transition: width 0.25s ease, background 0.25s ease; }
@@ -392,8 +395,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .studio__id { gap: 14px; }
   .studio__id img { width: 60px; height: 60px; }
   .studio p { font-size: 16px; }
-  .card__screen { border-radius: 22px; }
-  .card__info { gap: 12px; margin: 18px 2px 14px; min-height: 52px; }
-  .card__info img { width: 52px; height: 52px; border-radius: 13px; }
-  .card__name { font-size: 16px; }
+  .pager { --w: max(180px, 52vw); --gap: -14px; }
+  .card { padding: 26px 18px 18px; border-radius: 26px; }
+  .card__name { font-size: 16px; margin: 18px 0 14px; }
 }
